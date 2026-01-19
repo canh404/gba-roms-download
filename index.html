@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>GBA ROM Downloads</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="pixel-spinner">
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+        </div>
+        <p>Loading games...</p>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>GBA ROM Downloads</h1>
+            <p class="subtitle">Download your favorite Game Boy Advance ROMs</p>
+        </header>
+
+        <!-- Search & Filters -->
+        <div class="sticky-search">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search games..." class="search-input">
+            </div>
+            <div class="filters">
+                <select id="platformFilter" class="filter-select">
+                    <option value="">All Platforms</option>
+                    <option value="Game Boy Advance">Game Boy Advance</option>
+                    <option value="Game Boy Color">Game Boy Color</option>
+                    <option value="Game Boy">Game Boy</option>
+                </select>
+                <select id="regionFilter" class="filter-select">
+                    <option value="">All Regions</option>
+                    <option value="USA">USA</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Japan">Japan</option>
+                </select>
+                <button id="viewToggle" class="view-toggle" title="Toggle View">
+                    <span class="grid-icon">&#9783;</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game List -->
+        <div class="game-list grid" id="gameList">
+            <!-- Games will be loaded here by JavaScript -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="load-more-container">
+            <button id="loadMoreBtn" class="load-more-btn" style="display: none;">
+                Load More Games
+            </button>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <p>Failed to load games. Please try again.</p>
+            <button onclick="location.reload()" class="reload-btn">Reload Page</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

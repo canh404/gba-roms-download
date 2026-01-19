@@ -1,0 +1,52 @@
+[
+    {
+        "id": 1,
+        "title": "Pokemon Emerald",
+        "download_link": "https://github.com/canh404/gba-roms/raw/main/roms/pokemon-emerald.zip",
+        "thumbnail": "https://example.com/images/pokemon-emerald.jpg",
+        "platform": "Game Boy Advance",
+        "region": "USA",
+        "version": "1.0",
+        "date": "2024-01-01"
+    },
+    {
+        "id": 2,
+        "title": "Pokemon Fire Red",
+        "download_link": "https://github.com/canh404/gba-roms/raw/main/roms/pokemon-fire-red.zip",
+        "thumbnail": "https://example.com/images/pokemon-fire-red.jpg",
+        "platform": "Game Boy Advance",
+        "region": "USA",
+        "version": "1.1",
+        "date": "2024-01-02"
+    },
+    {
+        "id": 3,
+        "title": "Super Mario Advance",
+        "download_link": "https://github.com/canh404/gba-roms/raw/main/roms/super-mario-advance.zip",
+        "thumbnail": "https://example.com/images/super-mario-advance.jpg",
+        "platform": "Game Boy Advance",
+        "region": "USA",
+        "version": "1.0",
+        "date": "2024-01-03"
+    },
+    {
+        "id": 4,
+        "title": "The Legend of Zelda - The Minish Cap",
+        "download_link": "https://github.com/canh404/gba-roms/raw/main/roms/zelda-minish-cap.zip",
+        "thumbnail": "https://example.com/images/zelda-minish-cap.jpg",
+        "platform": "Game Boy Advance",
+        "region": "USA",
+        "version": "1.0",
+        "date": "2024-01-04"
+    },
+    {
+        "id": 5,
+        "title": "Metroid Fusion",
+        "download_link": "https://github.com/canh404/gba-roms/raw/main/roms/metroid-fusion.zip",
+        "thumbnail": "https://example.com/images/metroid-fusion.jpg",
+        "platform": "Game Boy Advance",
+        "region": "USA",
+        "version": "1.0",
+        "date": "2024-01-05"
+    }
+]
