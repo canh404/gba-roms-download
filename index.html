@@ -1,75 +1,871 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>GBA ROM Downloads</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
 <body>
-<!-- Loading Overlay -->
-<div class="loading-overlay" id="loadingOverlay">
-    <div class="pixel-spinner">
-        <div></div><div></div><div></div><div></div>
-        <div></div><div></div><div></div><div></div>
-        <div></div><div></div><div></div><div></div>
-        <div></div><div></div><div></div><div></div>
+<!-- Loading overlay -->
+<div id="loading-overlay" class="hide" style="display: none; visibility: hidden;">
+    <div class="loading-content">
+        <div class="pixel-spinner">
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+        </div>
+        <div class="loading-text">Loading games...</div>
+        <button class="reload-btn" onclick="reloadPage()">🔄 Reload Page</button>
     </div>
-    <p>Loading games...</p>
 </div>
+
+
 
 <div class="container">
-    <!-- Header -->
-    <header class="header">
-        <h1>GBA ROM Downloads</h1>
-        <p class="subtitle">Download your favorite Game Boy Advance ROMs</p>
-    </header>
-
-    <!-- Search & Filters -->
     <div class="sticky-search">
-        <div class="search-container">
-            <input type="text" id="searchInput" placeholder="Search games..." class="search-input">
+        <div></div>
+        <div class="search-bar-row">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for games..." oninput="searchGames()">
+                <button id="toggle-view-btn" class="toggle-view-btn" type="button" onclick="toggleView()" aria-label="Toggle View">
+                    <span class="icon-grid" style="display:inline;vertical-align:middle;"><svg id="icon-grid" width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="6" height="6" fill="#ff36d0" stroke="#0a0442" stroke-width="2"></rect><rect x="12" y="2" width="6" height="6" fill="#ff36d0" stroke="#0a0442" stroke-width="2"></rect><rect x="2" y="12" width="6" height="6" fill="#ff36d0" stroke="#0a0442" stroke-width="2"></rect><rect x="12" y="12" width="6" height="6" fill="#ff36d0" stroke="#0a0442" stroke-width="2"></rect></svg></span>
+                    <span class="icon-list" style="display:none;vertical-align:middle;"><svg id="icon-list" width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="3" fill="#ff36d0" stroke="#0a0442" stroke-width="2"></rect><rect x="2" y="9" width="16" height="3" fill="#ff36d0" stroke="#0a0442" stroke-width="2"></rect><rect x="2" y="15" width="16" height="3" fill="#ff36d0" stroke="#0a0442" stroke-width="2"></rect></svg></span>
+                </button>
+            </div>
+            <div class="filter-inline">
+                <label for="platform-filter">Platform</label>
+                <select id="platform-filter" onchange="filterGames()"><option value="">All</option><option value="Game Boy Advance">Game Boy Advance</option><option value="Game Boy Color">Game Boy Color</option><option value="Game Boy">Game Boy</option></select>
+                <label for="region-filter" style="margin-left:18px;">Region</label>
+                <select id="region-filter" onchange="filterGames()"><option value="">All</option><option value="USA">USA</option><option value="USA, Europe">USA, Europe</option><option value="USA, Australia">USA, Australia</option><option value="Japan, USA">Japan, USA</option><option value="World">World</option><option value="Japan (English)">Japan (English)</option><option value="USA, Europea">USA, Europea</option><option value="Europe">Europe</option><option value="USA, Japan">USA, Japan</option><option value="USA, Australian">USA, Australian</option></select>
+
+            </div>
         </div>
-        <div class="filters">
-            <select id="platformFilter" class="filter-select">
-                <option value="">All Platforms</option>
-                <option value="Game Boy Advance">Game Boy Advance</option>
-                <option value="Game Boy Color">Game Boy Color</option>
-                <option value="Game Boy">Game Boy</option>
-            </select>
-            <select id="regionFilter" class="filter-select">
-                <option value="">All Regions</option>
-                <option value="USA">USA</option>
-                <option value="Europe">Europe</option>
-                <option value="Japan">Japan</option>
-            </select>
-            <button id="viewToggle" class="view-toggle" title="Toggle View">
-                <span class="grid-icon">&#9783;</span>
-            </button>
+
+    </div>
+
+    <div class="grid" id="game-list"><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/01/pokemon-ultra-violet.png?fit=514%2C456&amp;ssl=1" alt="Pokemon Ultra Violet">
+            <div class="popular-badge">🔥 Popular</div>
+            <div class="downloaded-badge">Downloaded</div>
         </div>
-    </div>
+        <div class="game-info">
+            <h3>Pokemon Ultra Violet</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Pokemon%20Ultra%20Violet%20v1.22.zip" class="download-btn downloaded" target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Pokemon%20Ultra%20Violet%20v1.22.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Downloaded</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/super-mario-advance-game-boy-advance-front-cover.jpg?fit=728%2C723&amp;ssl=1" alt="Super Mario Advance">
+            <div class="popular-badge">🔥 Popular</div>
 
-    <!-- Game List -->
-    <div class="game-list grid" id="gameList">
-        <!-- Games will be loaded here by JavaScript -->
-    </div>
+        </div>
+        <div class="game-info">
+            <h3>Super Mario Advance</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Super%20Mario%20Advance%20(USA%2C%20Europe).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Super%20Mario%20Advance%20(USA%2C%20Europe).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/07/Grand-Theft-Auto.jpg?fit=500%2C490&amp;ssl=1" alt="Grand Theft Auto">
+            <div class="popular-badge">🔥 Popular</div>
 
-    <!-- Load More Button -->
-    <div class="load-more-container">
-        <button id="loadMoreBtn" class="load-more-btn" style="display: none;">
-            Load More Games
-        </button>
-    </div>
+        </div>
+        <div class="game-info">
+            <h3>Grand Theft Auto</h3>
+            <p><strong>Platform:</strong> Game Boy Color</p>
+            <a href="https://github.com/vbaemulator/GBC-Roms/raw/main/Grand%20Theft%20Auto%20(USA)%20(GB%20Compatible).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBC-Roms/raw/main/Grand%20Theft%20Auto%20(USA)%20(GB%20Compatible).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/grand-theft-auto-advance-game-boy-advance-front-cover.jpg?fit=800%2C789&amp;ssl=1" alt="Grand Theft Auto">
+            <div class="popular-badge">🔥 Popular</div>
 
-    <!-- Error Message -->
-    <div class="error-message" id="errorMessage" style="display: none;">
-        <p>Failed to load games. Please try again.</p>
-        <button onclick="location.reload()" class="reload-btn">Reload Page</button>
-    </div>
+        </div>
+        <div class="game-info">
+            <h3>Grand Theft Auto</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Grand%20Theft%20Auto%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Grand%20Theft%20Auto%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/07/Spider-Man.jpg?fit=500%2C500&amp;ssl=1" alt="Spider-Man">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Spider-Man</h3>
+            <p><strong>Platform:</strong> Game Boy Color</p>
+            <a href="https://github.com/vbaemulator/GBC-Roms/raw/main/Spider-Man%20(USA%2C%20Europe).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBC-Roms/raw/main/Spider-Man%20(USA%2C%20Europe).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/12/Ultimate-Spider-Man.jpg?fit=269%2C266&amp;ssl=1" alt="Ultimate Spider-Man">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Ultimate Spider-Man</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Ultimate%20Spider-Man%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Ultimate%20Spider-Man%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/spider-man-game-boy-advance-front-cover.jpg?fit=800%2C793&amp;ssl=1" alt="Spider-Man">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Spider-Man</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Spider-Man%20(USA%2C%20Europe).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Spider-Man%20(USA%2C%20Europe).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/04/Fire-Emblem-The-Second-Scouring.png?fit=500%2C500&amp;ssl=1" alt="Fire Emblem – The Second Scouring">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Fire Emblem – The Second Scouring</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20-%20The%20Second%20Scouring.rar" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20-%20The%20Second%20Scouring.rar">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/01/fire-emblem-the-last-promise.png?fit=485%2C426&amp;ssl=1" alt="Fire Emblem The Last Promise">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Fire Emblem The Last Promise</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20The%20Last%20Promise.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20The%20Last%20Promise.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/fire-emblem-the-binding-blade.jpg?fit=600%2C600&amp;ssl=1" alt="Fire Emblem The Binding Blade">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Fire Emblem The Binding Blade</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20-%20The%20Binding%20Blade%20(T)%20(1).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20-%20The%20Binding%20Blade%20(T)%20(1).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/fire-emblem-the-sacred-stones-game-boy-advance-front-cover.jpg?fit=800%2C803&amp;ssl=1" alt="Fire Emblem The Sacred Stones">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Fire Emblem The Sacred Stones</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20-%20the%20Sacred%20Stones%20GBA.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20-%20the%20Sacred%20Stones%20GBA.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/fire-emblem-game-boy-advance-front-cover.jpg?fit=800%2C811&amp;ssl=1" alt="Fire Emblem">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Fire Emblem</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20(USA%2C%20Australia).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Fire%20Emblem%20(USA%2C%20Australia).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/mario-kart-super-circuit-game-boy-advance-front-cover.jpg?fit=800%2C792&amp;ssl=1" alt="Mario Kart Super Circuit">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Mario Kart Super Circuit</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Mario%20Kart%20-%20Super%20Circuit%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Mario%20Kart%20-%20Super%20Circuit%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/sonic-advance-3-game-boy-advance-front-cover.jpg?fit=800%2C817&amp;ssl=1" alt="Sonic Advance 3">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Sonic Advance 3</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Sonic%20Advance%203%20(USA)%20(En%2CJa%2CFr%2CDe%2CEs%2CIt).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Sonic%20Advance%203%20(USA)%20(En%2CJa%2CFr%2CDe%2CEs%2CIt).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/sonic-advance-2-game-boy-advance-front-cover.jpg?fit=800%2C803&amp;ssl=1" alt="Sonic Advance 2">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Sonic Advance 2</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Sonic%20Advance%202%20(USA)%20(En%2CJa%2CFr%2CDe%2CEs%2CIt).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Sonic%20Advance%202%20(USA)%20(En%2CJa%2CFr%2CDe%2CEs%2CIt).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/sonic-advance-game-boy-advance-front-cover.jpg?fit=800%2C792&amp;ssl=1" alt="Sonic Advance">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Sonic Advance</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Sonic%20Advance%20(USA)%20(En%2CJa).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Sonic%20Advance%20(USA)%20(En%2CJa).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/07/Harvest-Moon-GBC.png?fit=500%2C498&amp;ssl=1" alt="Harvest Moon">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Harvest Moon</h3>
+            <p><strong>Platform:</strong> Game Boy Color</p>
+            <a href="https://github.com/vbaemulator/GBC-Roms/raw/main/Harvest%20Moon%20GBC%20(USA)%20(SGB%20Enhanced)%20(GB%20Compatible).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBC-Roms/raw/main/Harvest%20Moon%20GBC%20(USA)%20(SGB%20Enhanced)%20(GB%20Compatible).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/final-fantasy-iii-game-boy-advance-front-cover.jpg?fit=800%2C795&amp;ssl=1" alt="Final Fantasy 6 Advance">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Final Fantasy 6 Advance</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Final%20Fantasy%20VI%20Advance%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Final%20Fantasy%20VI%20Advance%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/11/Mortal-Kombat.webp?fit=600%2C600&amp;ssl=1" alt="Mortal Kombat">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Mortal Kombat</h3>
+            <p><strong>Platform:</strong> Game Boy</p>
+            <a href="https://github.com/vbaemulator/GB-Roms/raw/main/Mortal%20Kombat%20(USA,%20Europe).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GB-Roms/raw/main/Mortal%20Kombat%20(USA,%20Europe).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/12/Mortal-Kombat-Advance.jpg?fit=736%2C730&amp;ssl=1" alt="Mortal Kombat Advance">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Mortal Kombat Advance</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Mortal%20Kombat%20Advance%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Mortal%20Kombat%20Advance%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/08/Blade.jpg?fit=500%2C500&amp;ssl=1" alt="Blade">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Blade</h3>
+            <p><strong>Platform:</strong> Game Boy Color</p>
+            <a href="https://github.com/vbaemulator/GBC-Roms/raw/main/Blade%20(USA%2C%20Europe).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBC-Roms/raw/main/Blade%20(USA%2C%20Europe).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/01/beyblade-grevolution-game-boy-advance-front-cover.jpg?fit=800%2C790&amp;ssl=1" alt="Beyblade G-Revolution">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Beyblade G-Revolution</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Beyblade%20G-Revolution%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Beyblade%20G-Revolution%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/metal-slug-advance-game-boy-advance-front-cover.jpg?fit=800%2C793&amp;ssl=1" alt="Metal Slug Advance">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Metal Slug Advance</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Metal%20Slug%20Advance%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Metal%20Slug%20Advance%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/super-mario-advance-4-super-mario-bros-3-game-boy-advance-front-cover.jpg?fit=800%2C798&amp;ssl=1" alt="Super Mario Advance 4: Super Mario Bros 3">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Super Mario Advance 4: Super Mario Bros 3</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Super%20Mario%20Advance%204%20-%20Super%20Mario%20Bros.%203%20(USA%2C%20Australia)%20(Rev%201).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Super%20Mario%20Advance%204%20-%20Super%20Mario%20Bros.%203%20(USA%2C%20Australia)%20(Rev%201).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/yoshi-s-island-super-mario-advance-3-game-boy-advance-front-cover.jpg?fit=800%2C783&amp;ssl=1" alt="Super Mario Advance 3 Yoshi’s Island">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Super Mario Advance 3 Yoshi’s Island</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Super%20Mario%20Advance%203%20-%20Yoshi's%20Island%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Super%20Mario%20Advance%203%20-%20Yoshi's%20Island%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/10/super-mario-world-super-mario-advance-2-game-boy-advance-front-cover.jpg?fit=800%2C809&amp;ssl=1" alt="Super Mario Advance 2: Super Mario World">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Super Mario Advance 2: Super Mario World</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Super%20Mario%20Advance%202%20-%20Super%20Mario%20World%20(USA%2C%20Australia).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Super%20Mario%20Advance%202%20-%20Super%20Mario%20World%20(USA%2C%20Australia).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/mother3.jpg?fit=638%2C592&amp;ssl=1" alt="Mother 3">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Mother 3</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Mother%203%20(Tr).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Mother%203%20(Tr).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/11/Donkey-Kong.jpg?fit=500%2C500&amp;ssl=1" alt="Donkey Kong">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Donkey Kong</h3>
+            <p><strong>Platform:</strong> Game Boy</p>
+            <a href="https://github.com/vbaemulator/GB-Roms/raw/main/Donkey%20Kong%20(Japan,%20USA)%20(En)%20(SGB%20Enhanced).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GB-Roms/raw/main/Donkey%20Kong%20(Japan,%20USA)%20(En)%20(SGB%20Enhanced).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2023/06/Donkey-Kong-Country.jpg?fit=500%2C500&amp;ssl=1" alt="Donkey Kong Country">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Donkey Kong Country</h3>
+            <p><strong>Platform:</strong> Game Boy Color</p>
+            <a href="https://github.com/vbaemulator/GBC-Roms/raw/main/Donkey%20Kong%20Country%20(USA%2C%20Europe)%20(En%2CFr%2CDe%2CEs%2CIt).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBC-Roms/raw/main/Donkey%20Kong%20Country%20(USA%2C%20Europe)%20(En%2CFr%2CDe%2CEs%2CIt).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/donkey-kong-country-3-dixie-kong-s-double-trouble-game-boy-advance-front-cover.jpg?fit=800%2C806&amp;ssl=1" alt="Donkey Kong Country 3">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Donkey Kong Country 3</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Donkey%20Kong%20Country%203%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Donkey%20Kong%20Country%203%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/donkey-kong-country-2-diddy-s-kong-quest-game-boy-advance-front-cover.jpg?fit=800%2C801&amp;ssl=1" alt="Donkey Kong Country 2">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Donkey Kong Country 2</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Donkey%20Kong%20Country%202%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Donkey%20Kong%20Country%202%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/donkey-kong-country-game-boy-advance-front-cover.jpg?fit=800%2C803&amp;ssl=1" alt="Donkey Kong Country">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Donkey Kong Country</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Donkey%20Kong%20Country%20(USA).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Donkey%20Kong%20Country%20(USA).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/02/Pokemon-Golden-Sun.webp?fit=300%2C300&amp;ssl=1" alt="Pokemon Golden Sun">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Golden Sun</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Pokemon%20Golden%20Sun%20v1.04.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Pokemon%20Golden%20Sun%20v1.04.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/golden-sun-the-lost-age-game-boy-advance-front-cover.jpg?fit=800%2C802&amp;ssl=1" alt="Golden Sun The Lost Age">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Golden Sun The Lost Age</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Golden%20Sun%20-%20The%20Lost%20Age%20(USA%2C%20Europe).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Golden%20Sun%20-%20The%20Lost%20Age%20(USA%2C%20Europe).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2022/11/golden-sun-game-boy-advance-front-cover.jpg?fit=800%2C797&amp;ssl=1" alt="Golden Sun">
+            <div class="popular-badge">🔥 Popular</div>
+
+        </div>
+        <div class="game-info">
+            <h3>Golden Sun</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/main/Golden%20Sun%20(USA%2C%20Europe).zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/main/Golden%20Sun%20(USA%2C%20Europe).zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/11/Pokemon-Crimson-Red.webp?fit=300%2C300&amp;ssl=1" alt="Pokemon Crimson Red">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Crimson Red</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Crimson%20Red.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Crimson%20Red.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/11/Pokemon-Badluck-Emerald.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon Badluck Emerald">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Badluck Emerald</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Badluck%20Emerald.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Badluck%20Emerald.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/11/Pokemon-Beta-Emerald-Down-Dirty.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon Beta Emerald – Down + Dirty">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Beta Emerald – Down + Dirty</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Beta%20Emerald%20-%20Down%20+%20Dirty.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Beta%20Emerald%20-%20Down%20+%20Dirty.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Re-Emerald.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon Re:Emerald">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Re:Emerald</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20ReEmerald%20v0.1.0.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20ReEmerald%20v0.1.0.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-The-Serf-Alchemy-Expansion.jpg?fit=300%2C300&amp;ssl=1" alt="Pokemon The Serf Alchemy Expansion">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon The Serf Alchemy Expansion</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20The%20Serf%20Alchemy%20Expansion%20v1.1.0.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20The%20Serf%20Alchemy%20Expansion%20v1.1.0.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Archie-Made-an-Oopsie.jpg?fit=300%2C300&amp;ssl=1" alt="Pokemon – Archie Made an Oopsie">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon – Archie Made an Oopsie</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20-%20Archie%20Made%20an%20Oopsie.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20-%20Archie%20Made%20an%20Oopsie.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-H20.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon H20">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon H20</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20H20.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20H20.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Emerald-Underwater.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon Emerald Underwater">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Emerald Underwater</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Emerald%20Underwater.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Emerald%20Underwater.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Emerald-Puzzle-Version.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon Emerald Puzzle Version">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Emerald Puzzle Version</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Emerald%20Puzzle%20Version.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Emerald%20Puzzle%20Version.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Cerulean-Aquarium.webp?fit=350%2C350&amp;ssl=1" alt="Pokemon Cerulean Aquarium">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Cerulean Aquarium</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Cerulean%20Aquarium.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Cerulean%20Aquarium.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Collapse.webp?fit=400%2C400&amp;ssl=1" alt="Pokemon Collapse">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Collapse</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Collapse.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Collapse.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Adventures-Norman.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon Norman Adventures">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Norman Adventures</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Adventures%20Norman.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Adventures%20Norman.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Recollection-Quest.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon Recollection Quest">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Recollection Quest</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Recollection%20Quest%20v1.2.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Recollection%20Quest%20v1.2.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokeless-Sokoban.webp?fit=500%2C500&amp;ssl=1" alt="Pokeless Sokoban">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokeless Sokoban</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokeless%20Sokoban.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokeless%20Sokoban.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div><div class="game">
+        <div class="game-image-container">
+            <img src="https://i0.wp.com/visualboyadvance.org/wp-content/uploads/2024/10/Pokemon-Undertale.webp?fit=500%2C500&amp;ssl=1" alt="Pokemon Undertale">
+
+
+        </div>
+        <div class="game-info">
+            <h3>Pokemon Undertale</h3>
+            <p><strong>Platform:</strong> Game Boy Advance</p>
+            <a href="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Undertale.zip" class="download-btn " target="_blank" data-game-id="https://github.com/vbaemulator/GBA-Roms/raw/refs/heads/main/Pokemon%20Undertale.zip">
+                <span class="download-spinner"></span>
+                <span class="download-text">Download</span>
+            </a>
+        </div>
+    </div></div>
+    <div id="pagination" class="pagination-bar"><button class="pagination-btn" onclick="goToPage(0)" disabled="">«</button><button class="pagination-btn active" onclick="goToPage(1)">1</button><button class="pagination-btn" onclick="goToPage(2)">2</button><button class="pagination-btn" onclick="goToPage(3)">3</button><span style="color:#bdb6c5;">...</span><button class="pagination-btn" onclick="goToPage(54)">54</button><button class="pagination-btn" onclick="goToPage(2)">»</button></div>
 </div>
-
 <script src="script.js"></script>
+<script>
+
+    // Disable long press actions while preserving scroll
+    function preventContextMenu(e) { e.preventDefault(); }
+    function preventSelect(e) { e.preventDefault(); }
+    function preventDrag(e) { e.preventDefault(); }
+
+    // Apply context menu and selection prevention to document
+    [document, document.body].forEach(el => {
+        el.addEventListener('contextmenu', preventContextMenu);
+        el.addEventListener('selectstart', preventSelect);
+        el.addEventListener('dragstart', preventDrag);
+        // Remove touchstart prevention to allow scrolling
+    });
+
+    // Apply to specific elements that need long press prevention
+    const longPressEls = document.querySelectorAll('a, img, button, input, textarea');
+    longPressEls.forEach(el => {
+        el.addEventListener('contextmenu', preventContextMenu);
+        el.addEventListener('selectstart', preventSelect);
+        el.addEventListener('dragstart', preventDrag);
+    });
+
+    // Function to add improved touch handling for game cards
+    function addTouchHandling(card) {
+        let touchStartTime = 0;
+        let touchStartY = 0;
+        let touchStartX = 0;
+        let isScrolling = false;
+
+        card.addEventListener('touchstart', function(e) {
+            touchStartTime = Date.now();
+            touchStartY = e.touches[0].clientY;
+            touchStartX = e.touches[0].clientX;
+            isScrolling = false;
+        }, { passive: true });
+
+        card.addEventListener('touchmove', function(e) {
+            const deltaY = Math.abs(e.touches[0].clientY - touchStartY);
+            const deltaX = Math.abs(e.touches[0].clientX - touchStartX);
+
+            // If user is scrolling (moved more than 15px), mark as scrolling
+            if (deltaY > 15 || deltaX > 15) {
+                isScrolling = true;
+            }
+        }, { passive: true });
+
+        card.addEventListener('touchend', function(e) {
+            const touchDuration = Date.now() - touchStartTime;
+
+            // Only trigger tap effect if not scrolling and quick tap
+            if (!isScrolling && touchDuration < 300) {
+                // Quick visual feedback for touch
+                card.style.opacity = '0.8';
+                setTimeout(() => {
+                    card.style.opacity = '';
+                }, 100);
+            }
+        }, { passive: true });
+    }
+
+    // Apply touch handling to existing game cards
+    document.querySelectorAll('.game').forEach(addTouchHandling);
+
+    // Optimized observer for performance
+    const observer = new MutationObserver(function(mutations) {
+        // Use requestAnimationFrame to batch DOM updates
+        requestAnimationFrame(() => {
+            mutations.forEach(function(mutation) {
+                mutation.addedNodes.forEach(function(node) {
+                                        if (node.nodeType === 1) { // Element node
+                    if (node.classList && node.classList.contains('game')) {
+                        addTouchHandling(node);
+                    }
+                    // Also check child elements
+                    const childCards = node.querySelectorAll && node.querySelectorAll('.game');
+                    if (childCards) {
+                        childCards.forEach(addTouchHandling);
+                    }
+                }
+                });
+            });
+        });
+    });
+
+    // Start observing with optimized config
+    observer.observe(document.getElementById('game-list'), {
+        childList: true,
+        subtree: false // Only direct children to reduce overhead
+    });
+    // Simplified touch handling for mobile
+    let pressTimer = null;
+    let startY = null;
+    let isDragging = false;
+
+    // Only apply on mobile devices
+    if ('ontouchstart' in window) {
+        document.addEventListener('touchstart', function(e) {
+            startY = e.touches[0].clientY;
+            isDragging = false;
+
+            pressTimer = setTimeout(() => {
+                if (!isDragging) {
+                    e.preventDefault();
+                }
+            }, 300);
+        }, { passive: false });
+
+        document.addEventListener('touchmove', function(e) {
+            if (startY !== null) {
+                const deltaY = Math.abs(e.touches[0].clientY - startY);
+                if (deltaY > 5) {
+                    isDragging = true;
+                    clearTimeout(pressTimer);
+                }
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchend', function() {
+            clearTimeout(pressTimer);
+            startY = null;
+            isDragging = false;
+        }, { passive: true });
+    }
+</script>
+
+
 </body>
-</html>
