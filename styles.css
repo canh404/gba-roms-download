@@ -1,518 +1,1488 @@
-/* ===== CSS Variables ===== */
 :root {
     --color-bg: #0f0f0f;
-    --color-card: #1a1a2e;
-    --color-card-hover: #252540;
+    --color-bg-secondary: #1a1a1a;
     --color-text: #ffffff;
-    --color-text-muted: #888888;
     --color-accent: #00d4ff;
-    --color-accent-hover: #00b8e6;
-    --color-success: #1aff7a;
-    --color-popular: #ff6b6b;
-    --font-pixel: 'Press Start 2P', cursive;
-    --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --border-radius: 12px;
-    --transition: all 0.3s ease;
+    --color-accent2: #ff6b35;
+    --color-card: #1e1e1e;
+    --color-card-hover: #2a2a2a;
+    --color-btn: #00d4ff;
+    --color-btn-hover: #ff6b35;
+    --color-btn-text: #0f0f0f;
+    --color-btn-text-hover: #fff;
+    --color-btn-glow: #00d4ff;
 }
 
-/* ===== Reset & Base ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+body.light-mode {
+    --color-bg: #f6f2ff;
+    --color-bg-secondary: #e9dcff;
+    --color-text: #ffffff;
+    --color-accent: #ff006f;
+    --color-accent2: #00a0c0;
+    --color-card: #280064;
+    --color-card-hover: #3b0a8c;
+    --color-btn: #ff006f;
+    --color-btn-hover: #00a0c0;
+    --color-btn-text: #ffffff;
+    --color-btn-text-hover: #ffffff;
+    --color-btn-glow: #ff70e5;
 }
 
+body, *, a, img, button, input, textarea {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+}
+
+/* Optimized scrolling performance */
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: var(--font-main);
+    touch-action: pan-y pinch-zoom;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    font-size: 13px;
     background: var(--color-bg);
     color: var(--color-text);
-    min-height: 100vh;
-    line-height: 1.6;
-    -webkit-user-select: none;
-    user-select: none;
+    font-family: 'Press Start 2P', 'Poppins', 'Roboto', Arial, sans-serif;
+    transition: background 0.5s ease, color 0.5s ease;
+    background-image: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    background-attachment: fixed;
 }
 
-/* ===== Loading Overlay ===== */
-.loading-overlay {
-    position: fixed;
+/* Allow scrolling on main container */
+.container {
+    touch-action: pan-y pinch-zoom;
+    padding: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Prevent hover-like effects on touch devices */
+@media (hover: none) {
+    .game {
+        transition: none;
+        will-change: auto;
+    }
+
+    .download-btn, .toggle-view-btn {
+        transition: none;
+    }
+
+    /* Add minimal touch feedback */
+    .game:active {
+        opacity: 0.95;
+        transition: opacity 0.05s ease-out;
+    }
+}
+
+/* Performance optimization for mobile */
+@media (max-width: 768px) {
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .game {
+        backface-visibility: hidden;
+    }
+}
+
+/* Loading spinner animation */
+.loading-spinner {
+    display: inline-block;
+    animation: spin 2s linear infinite;
+    font-size: 2em;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error retry button hover effects */
+.retry-btn {
+    background: var(--color-accent);
+    color: var(--color-btn-text);
+    border: 2px solid var(--color-accent);
+    padding: 12px 24px;
+    border-radius: 0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--color-accent2);
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.retry-btn:hover {
+    background: var(--color-accent2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--color-accent);
+}
+
+.retry-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 0 var(--color-accent2);
+}
+
+/* Search Bar */
+.sticky-search {
+    position: sticky;
     top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--color-bg);
+    z-index: 1000;
+    background: rgba(15, 15, 15, 0.9);
+    padding: 20px 0 10px 0;
+    box-shadow: 0 0 15px var(--color-accent), 0 2px 5px rgba(0, 0, 0, 0.2);
+    border-bottom: 4px solid var(--color-accent);
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    z-index: 9999;
-    transition: opacity 0.5s ease;
+    justify-content: space-between;
+    background-image: linear-gradient(90deg, rgba(10, 10, 10, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
-.loading-overlay.hidden {
+.theme-toggle-btn {
+    display: none !important;
+}
+
+/* Loading overlay */
+#loading-overlay {
+    position: fixed;
+    z-index: 2000;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--color-bg);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+    width: 100vw;
+    height: 100vh;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 1;
+    visibility: visible;
+}
+
+#loading-overlay.hide {
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
 }
 
-.loading-overlay p {
-    font-family: var(--font-pixel);
-    font-size: 12px;
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.loading-text {
     color: var(--color-accent);
-    margin-top: 20px;
+    font-size: 1.2em;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.reload-btn {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent2));
+    color: var(--color-btn-text);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    font-family: inherit;
+}
+
+.reload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+}
+
+.reload-btn:active {
+    transform: translateY(0);
+}
+
+/* Mobile responsive for loading overlay */
+@media (max-width: 768px) {
+    .loading-content {
+        gap: 15px;
+    }
+    .loading-text {
+        font-size: 1em;
+        margin-top: 5px;
+    }
+    .reload-btn {
+        padding: 10px 20px;
+        font-size: 0.8em;
+    }
+
+    .game {
+        transition: none;
+    }
+
+    .download-btn {
+        transition: none;
+    }
+
+    body {
+        background-image: none;
+        background: var(--color-bg);
+    }
+}
+
+@media (max-width: 480px) {
+    .loading-content {
+        gap: 12px;
+    }
+    .loading-text {
+        font-size: 0.9em;
+    }
+    .reload-btn {
+        padding: 8px 16px;
+        font-size: 0.75em;
+    }
 }
 
 /* Pixel Spinner */
 .pixel-spinner {
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
     gap: 2px;
 }
 
 .pixel-spinner div {
+    width: 14px;
+    height: 14px;
     background: var(--color-accent);
-    animation: pixelPulse 1.2s ease-in-out infinite;
+    opacity: 0.7;
+    animation: pixel-blink 1.2s infinite;
 }
 
 .pixel-spinner div:nth-child(1) { animation-delay: 0s; }
 .pixel-spinner div:nth-child(2) { animation-delay: 0.1s; }
 .pixel-spinner div:nth-child(3) { animation-delay: 0.2s; }
 .pixel-spinner div:nth-child(4) { animation-delay: 0.3s; }
-.pixel-spinner div:nth-child(5) { animation-delay: 0.1s; }
-.pixel-spinner div:nth-child(6) { animation-delay: 0.2s; }
-.pixel-spinner div:nth-child(7) { animation-delay: 0.3s; }
-.pixel-spinner div:nth-child(8) { animation-delay: 0.4s; }
-.pixel-spinner div:nth-child(9) { animation-delay: 0.2s; }
-.pixel-spinner div:nth-child(10) { animation-delay: 0.3s; }
-.pixel-spinner div:nth-child(11) { animation-delay: 0.4s; }
-.pixel-spinner div:nth-child(12) { animation-delay: 0.5s; }
-.pixel-spinner div:nth-child(13) { animation-delay: 0.3s; }
-.pixel-spinner div:nth-child(14) { animation-delay: 0.4s; }
-.pixel-spinner div:nth-child(15) { animation-delay: 0.5s; }
-.pixel-spinner div:nth-child(16) { animation-delay: 0.6s; }
+.pixel-spinner div:nth-child(5) { animation-delay: 0.4s; }
+.pixel-spinner div:nth-child(6) { animation-delay: 0.5s; }
+.pixel-spinner div:nth-child(7) { animation-delay: 0.6s; }
+.pixel-spinner div:nth-child(8) { animation-delay: 0.7s; }
+.pixel-spinner div:nth-child(9) { animation-delay: 0.8s; }
+.pixel-spinner div:nth-child(10) { animation-delay: 0.9s; }
+.pixel-spinner div:nth-child(11) { animation-delay: 1.0s; }
+.pixel-spinner div:nth-child(12) { animation-delay: 1.1s; }
+.pixel-spinner div:nth-child(13) { animation-delay: 1.2s; }
+.pixel-spinner div:nth-child(14) { animation-delay: 1.3s; }
+.pixel-spinner div:nth-child(15) { animation-delay: 1.4s; }
+.pixel-spinner div:nth-child(16) { animation-delay: 1.5s; }
 
-@keyframes pixelPulse {
-    0%, 100% { opacity: 0.3; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1); }
+@keyframes pixel-blink {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 0.2; }
 }
 
-/* ===== Container ===== */
-.container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-/* ===== Header ===== */
-.header {
-    text-align: center;
-    padding: 40px 20px;
-}
-
-.header h1 {
-    font-family: var(--font-pixel);
-    font-size: clamp(16px, 4vw, 24px);
-    color: var(--color-accent);
-    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-    margin-bottom: 10px;
-}
-
-.header .subtitle {
-    color: var(--color-text-muted);
-    font-size: 14px;
-}
-
-/* ===== Sticky Search & Filters ===== */
-.sticky-search {
-    position: sticky;
-    top: 0;
-    background: rgba(15, 15, 15, 0.95);
-    backdrop-filter: blur(10px);
-    padding: 15px 0;
-    z-index: 100;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.search-container {
-    margin-bottom: 15px;
-}
-
-.search-input {
-    width: 100%;
-    padding: 15px 20px;
-    font-size: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--border-radius);
-    background: var(--color-card);
-    color: var(--color-text);
-    outline: none;
-    transition: var(--transition);
-}
-
-.search-input:focus {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
-}
-
-.search-input::placeholder {
-    color: var(--color-text-muted);
-}
-
-.filters {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.filter-select {
-    flex: 1;
-    min-width: 120px;
-    padding: 12px 15px;
-    font-size: 14px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--border-radius);
-    background: var(--color-card);
-    color: var(--color-text);
-    outline: none;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.filter-select:focus {
-    border-color: var(--color-accent);
-}
-
-.view-toggle {
-    padding: 12px 15px;
-    background: var(--color-card);
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--border-radius);
-    color: var(--color-text);
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.view-toggle:hover {
-    border-color: var(--color-accent);
-    background: var(--color-card-hover);
-}
-
-/* ===== Game List - Grid View ===== */
-.game-list.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    padding: 20px 0;
-}
-
-/* ===== Game List - List View ===== */
-.game-list.list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding: 20px 0;
-}
-
-.game-list.list .game-card {
-    flex-direction: row;
-    max-width: none;
-}
-
-.game-list.list .game-image-container {
-    width: 100px;
-    min-width: 100px;
-    height: 100px;
-}
-
-.game-list.list .game-info {
-    flex: 1;
-    padding: 15px;
-}
-
-/* ===== Game Card ===== */
-.game-card {
-    background: var(--color-card);
-    border-radius: var(--border-radius);
+/* Card and button hover/focus effects */
+.game {
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background 0.1s ease-out;
+    background: #1e1e1e;
+    border: 3px solid var(--color-accent);
+    border-radius: 12px;
     overflow: hidden;
-    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.15), 0 4px 12px rgba(0, 0, 0, 0.5);
     position: relative;
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
+    z-index: 1;
 }
 
-.game-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
-    background: var(--color-card-hover);
+/* Only apply hover effects on devices that support hover */
+@media (hover: hover) and (pointer: fine) {
+    .game:hover, .game:focus {
+        background: var(--color-card-hover);
+        transform: translateY(-7px) scale(1.04);
+        box-shadow: 0 12px 0 var(--color-accent);
+    }
+
+    .game:hover {
+        transform: translateY(-8px) scale(1.05);
+        box-shadow: 0 15px 35px rgba(0, 212, 255, 0.4), 0 8px 20px rgba(255, 107, 53, 0.3);
+        background: #2a2a2a;
+    }
 }
 
-.game-card:active {
-    transform: scale(0.98);
+/* Touch-friendly active states for mobile */
+@media (hover: none) {
+    .game:active {
+        background: var(--color-card-hover);
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 6px 0 var(--color-accent);
+        transition: all 0.1s ease;
+    }
 }
 
-/* Game Image */
-.game-image-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
-    overflow: hidden;
-    background: #000;
+.download-btn, .hot-category-btn, .toggle-view-btn {
+    transition: background 0.1s ease-out, color 0.1s ease-out, box-shadow 0.1s ease-out, border 0.1s ease-out;
 }
 
-.game-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
+.download-btn:focus, .hot-category-btn:focus, .toggle-view-btn:focus {
+    outline: 2px solid var(--color-accent2);
+    outline-offset: 2px;
 }
 
-.game-card:hover .game-image {
-    transform: scale(1.05);
-}
-
-/* Placeholder for missing images */
-.game-image-placeholder {
-    width: 100%;
-    height: 100%;
+/* Search Bar Row */
+.search-bar-row {
     display: flex;
     align-items: center;
+    gap: 18px;
     justify-content: center;
-    background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
-    font-family: var(--font-pixel);
-    font-size: 10px;
-    color: var(--color-text-muted);
+    width: 100%;
 }
 
-/* Badges */
-.popular-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: var(--color-popular);
-    color: white;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 20px;
-    text-transform: uppercase;
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
-.downloaded-badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: var(--color-success);
-    color: #000;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 20px;
-    animation: pulse 2s infinite;
+.search-bar input {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 14px;
+    border: 3px solid var(--color-accent);
+    border-radius: 8px;
+    background: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Press Start 2P', monospace;
+    outline: none;
+    box-shadow: 0 0 10px var(--color-accent), 0 4px 0 var(--color-accent);
+    letter-spacing: 1px;
+    text-align: center;
 }
 
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+.search-bar input:focus {
+    border-color: var(--color-accent2);
+    box-shadow: 0 0 15px var(--color-accent2), 0 4px 0 var(--color-accent2);
+    text-align: left;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* Filter Inline */
+.filter-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 12px;
+}
+
+.filter-inline label {
+    color: var(--color-accent);
+    font-size: 13px;
+    font-family: 'Press Start 2P', monospace;
+    margin-right: 6px;
+    text-shadow: 0 0 5px var(--color-accent);
+}
+
+.filter-inline select {
+    padding: 14px 32px 14px 14px;
+    border-radius: 0;
+    border: 3px solid var(--color-accent);
+    background: var(--color-card) url('data:image/svg+xml;utf8,<svg fill="%23ff36d0" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 12px center/18px 18px;
+    color: var(--color-text);
+    font-size: 14px;
+    min-width: 110px;
+    appearance: none;
+    outline: none;
+    font-family: 'Press Start 2P', monospace;
+    box-shadow: 0 0 8px var(--color-accent), 0 4px 0 var(--color-accent);
+}
+
+.filter-inline select:focus {
+    border: 3px solid var(--color-accent2);
+    background-color: var(--color-card-hover);
+    color: var(--color-text);
+    box-shadow: 0 0 12px var(--color-accent2), 0 4px 0 var(--color-accent2);
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin: 15px 0 0 0;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.filter-group label {
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: #bdb6c5;
+}
+
+.filter-group select, .filter-group input[type="date"] {
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid #3a3240;
+    background: #1e1a22;
+    color: #f3f3f3;
+    font-size: 15px;
+}
+
+/* Optimized responsive grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+    contain: layout style;
+}
+
+/* Game Image Container */
+.game-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+}
+
+.game img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    max-height: 220px;
+    object-fit: cover;
+    image-rendering: pixelated;
+    background: #0a0a0a;
+    border-bottom: 3px solid var(--color-accent);
+    border-radius: 8px 8px 0 0;
+    display: block;
+    position: relative;
+    z-index: 1;
+    loading: lazy;
+    decoding: async;
+    transition: transform 0.2s ease;
 }
 
 /* Game Info */
 .game-info {
-    padding: 15px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    padding: 18px 12px 16px 12px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
-.game-title {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 8px;
+.game-info h3 {
+    margin: 0 0 10px;
+    font-size: 0.7em;
     color: var(--color-text);
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+    font-weight: bold;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 2.2em;
+    max-height: 2.2em;
+    position: relative;
 }
 
-.game-meta {
-    font-size: 12px;
-    color: var(--color-text-muted);
-    margin-bottom: 5px;
-}
-
-.game-platform {
-    display: inline-block;
-    background: rgba(0, 212, 255, 0.2);
+.game-info p {
+    margin: 0 0 8px;
     color: var(--color-accent);
-    padding: 3px 8px;
-    border-radius: 5px;
-    font-size: 10px;
-    margin-top: auto;
+    font-size: 7px;
+    font-family: 'Press Start 2P', monospace;
 }
 
-/* Download Button */
-.download-btn {
-    width: 100%;
-    padding: 12px;
-    margin-top: 10px;
-    border: none;
+/* Popular Badge */
+.popular-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: linear-gradient(45deg, #FF6B6B, #FFE66D);
+    color: #392467;
+    font-size: 6px;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    padding: 3px 6px;
     border-radius: 8px;
-    background: linear-gradient(45deg, var(--color-accent), #0099cc);
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: var(--transition);
+    border: 1px solid #ffffff;
+    box-shadow: 0 0 6px rgba(255, 107, 107, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    animation: pulse-glow 2s infinite;
+    z-index: 10;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 6px rgba(255, 107, 107, 0.7);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 12px rgba(255, 107, 107, 0.9);
+        transform: scale(1.05);
+    }
+}
+
+/* Downloaded Badge */
+.downloaded-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: linear-gradient(45deg, #1AFF7A, #00D4AA);
+    color: #0f0f0f;
+    font-size: 6px;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    padding: 3px 6px;
+    border-radius: 8px;
+    border: 1px solid #ffffff;
+    box-shadow: 0 0 8px rgba(26, 255, 122, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    animation: downloaded-pulse 2s infinite;
+    z-index: 10;
+}
+
+@keyframes downloaded-pulse {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(26, 255, 122, 0.8);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(26, 255, 122, 1);
+        transform: scale(1.05);
+    }
+}
+
+/* Downloaded button styling */
+.download-btn.downloaded {
+    background: linear-gradient(45deg, #1AFF7A, #00D4AA);
+    color: #0f0f0f;
+    border-color: #1AFF7A;
+    box-shadow: 0 4px 15px rgba(26, 255, 122, 0.4), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.download-btn.downloaded:hover {
+    background: linear-gradient(45deg, #00D4AA, #1AFF7A);
+    box-shadow: 0 6px 20px rgba(26, 255, 122, 0.6), 0 3px 12px rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Light mode downloaded button */
+body.light-mode .download-btn.downloaded {
+    background: linear-gradient(45deg, #1AFF7A, #00D4AA);
+    color: #0f0f0f;
+    border-color: #1AFF7A;
+    box-shadow: 0 0 10px rgba(26, 255, 122, 0.5), 0 2px 0 #00a0c0;
+}
+
+body.light-mode .download-btn.downloaded:hover {
+    background: linear-gradient(45deg, #00D4AA, #1AFF7A);
+    box-shadow: 0 0 15px rgba(26, 255, 122, 0.7), 0 2px 0 #00a0c0;
+}
+
+body.light-mode .downloaded-badge {
+    background: linear-gradient(45deg, #1AFF7A, #00D4AA);
+    color: #0f0f0f;
+    box-shadow: 0 0 10px rgba(26, 255, 122, 0.8);
+}
+
+/* Optimized download button */
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(45deg, #00d4ff, #0099cc);
+    color: #0f0f0f;
     text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    cursor: pointer;
+    border: 3px solid #ffffff;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3), 0 2px 8px rgba(0, 0, 0, 0.4);
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    overflow: hidden;
+}
+
+.download-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transition: left 0.5s ease;
+}
+
+.download-btn.loading {
+    pointer-events: none;
+    background: linear-gradient(45deg, #cccccc, #999999);
+    color: #666666;
+    border-color: #cccccc;
+}
+
+.download-spinner {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid transparent;
+    border-top: 1.5px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: none;
+    flex-shrink: 0;
+}
+
+.download-btn.loading .download-spinner {
     display: block;
-    text-align: center;
+}
+
+.download-btn.loading .download-text {
+    display: none;
+}
+
+/* Simplified button effects - only on desktop hover */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .download-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.3s ease-out;
+        opacity: 0;
+    }
+
+    .download-btn:hover::before {
+        left: 100%;
+        opacity: 1;
+    }
+}
+
+/* Remove heavy animations on mobile/reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .download-btn::before,
+    .download-btn::after {
+        display: none;
+    }
 }
 
 .download-btn:hover {
-    background: linear-gradient(45deg, #00b8e6, #0088bb);
-    transform: scale(1.02);
+    background: linear-gradient(45deg, #ff6b35, #ff4500);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5), 0 3px 12px rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px) scale(1.05);
 }
 
-.download-btn:active {
-    transform: scale(0.98);
+.download-btn:hover::before {
+    left: 100%;
+    animation: glitter-slide 1s infinite;
 }
 
-.download-btn.downloaded {
-    background: linear-gradient(45deg, var(--color-success), #00d4aa);
-    color: #000;
+/* Hiệu ứng cho các nút download khi hover */
+.game:hover .download-btn {
+    background: #1AFF7A;
+    color: #392467;
+    box-shadow: 0 0 20px #1AFF7A, 0 0 40px #1AFF7A, 0 2px 0 var(--color-bg-secondary);
+    border-color: #ffffff;
+    transform: translateY(-2px) scale(1.05);
 }
 
-.download-btn.disabled {
-    background: #444;
-    cursor: not-allowed;
-    opacity: 0.6;
+.download-btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-effect 0.6s linear;
+    background: rgba(255,255,255,0.5);
+    pointer-events: none;
+    width: 100px;
+    height: 100px;
+    left: 50%;
+    top: 50%;
+    margin-left: -50px;
+    margin-top: -50px;
 }
 
-/* ===== Load More Button ===== */
-.load-more-container {
-    text-align: center;
-    padding: 30px 0;
+@keyframes ripple-effect {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
 }
 
-.load-more-btn {
-    padding: 15px 40px;
-    font-size: 16px;
-    font-weight: 600;
-    border: 2px solid var(--color-accent);
-    border-radius: var(--border-radius);
-    background: transparent;
-    color: var(--color-accent);
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.load-more-btn:hover {
-    background: var(--color-accent);
-    color: var(--color-bg);
-}
-
-/* ===== Error Message ===== */
-.error-message {
-    text-align: center;
-    padding: 50px 20px;
-}
-
-.error-message p {
-    color: var(--color-text-muted);
-    margin-bottom: 20px;
-}
-
-.reload-btn {
-    padding: 12px 30px;
-    font-size: 14px;
-    border: none;
-    border-radius: var(--border-radius);
-    background: var(--color-accent);
-    color: var(--color-bg);
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.reload-btn:hover {
-    background: var(--color-accent-hover);
-}
-
-/* ===== No Results ===== */
-.no-results {
-    text-align: center;
-    padding: 50px 20px;
-    color: var(--color-text-muted);
-    grid-column: 1 / -1;
-}
-
-/* ===== Responsive ===== */
+/* Responsive Styling for Tablets */
 @media (max-width: 768px) {
     .container {
-        padding: 15px;
+        padding: 10px;
     }
 
-    .header {
-        padding: 30px 15px;
+    .sticky-search {
+        padding: 15px 0 8px 0;
     }
 
-    .game-list.grid {
-        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-        gap: 15px;
-    }
-
-    .filters {
+    .search-bar-row {
         flex-direction: column;
+        gap: 12px;
     }
 
-    .filter-select {
+    .search-bar {
         width: 100%;
     }
 
-    .view-toggle {
-        width: 100%;
+    .search-bar input {
+        max-width: 100%;
+        font-size: 14px;
+        padding: 12px 15px;
+        text-align: center;
     }
-}
 
-@media (max-width: 480px) {
-    .game-list.grid {
-        grid-template-columns: repeat(2, 1fr);
+    .search-bar input:focus {
+        text-align: left;
+    }
+
+    .filter-inline {
+        justify-content: center;
+        flex-wrap: wrap;
         gap: 10px;
     }
 
-    .game-info {
-        padding: 10px;
+    .filter-inline select {
+        min-width: 120px;
+        padding: 12px 30px 12px 12px;
     }
 
-    .game-title {
-        font-size: 12px;
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .game-info h3 {
+        font-size: 0.65em;
+    }
+
+    .game-info p {
+        font-size: 6px;
     }
 
     .download-btn {
-        padding: 10px;
-        font-size: 12px;
+        font-size: 11px;
+        padding: 10px 16px;
+    }
+
+    .download-spinner {
+        width: 9px;
+        height: 9px;
+    }
+
+    .game img {
+        max-height: 180px;
+        aspect-ratio: 1/1;
+    }
+
+    .toggle-view-btn {
+        padding: 8px 12px;
     }
 }
 
-/* ===== Scrollbar ===== */
-::-webkit-scrollbar {
-    width: 8px;
+/* Very Small Screens (Phones) */
+@media (max-width: 480px) {
+    .container {
+        padding: 8px;
+    }
+
+    .game {
+        transform: none;
+        transition: none;
+    }
+
+    .download-btn {
+        transform: none;
+        transition: none;
+    }
+
+    .sticky-search {
+        padding: 15px 8px 10px 8px;
+        border-bottom: 3px solid var(--color-accent);
+        background: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(12px);
+    }
+
+    .search-bar-row {
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .search-bar {
+        position: relative;
+        flex: 1;
+    }
+
+    .search-bar input {
+        width: 100%;
+        padding: 14px 50px 14px 16px;
+        font-size: 13px;
+        border: 3px solid var(--color-accent);
+        border-radius: 8px;
+        background: rgba(26, 26, 26, 0.9);
+        color: #ffffff;
+        box-shadow: 0 0 12px rgba(0, 212, 255, 0.4), 0 3px 0 var(--color-accent2);
+        font-family: 'Press Start 2P', monospace;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .search-bar input:focus {
+        background: rgba(42, 42, 42, 0.9);
+        box-shadow: 0 0 20px rgba(255, 107, 53, 0.6), 0 3px 0 var(--color-accent2);
+        border-color: var(--color-accent2);
+        transform: translateY(-2px);
+        text-align: left;
+    }
+
+    .search-bar input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 11px;
+    }
+
+    .search-bar::after {
+        content: "🔍";
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 16px;
+        pointer-events: none;
+        color: var(--color-accent);
+        text-shadow: 0 0 8px var(--color-accent);
+    }
+
+    .filter-inline {
+        display: none !important;
+    }
+
+    .toggle-view-btn {
+        display: none !important;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .game {
+        border: 2px solid var(--color-accent2);
+        box-shadow: 0 0 8px var(--color-accent2), 0 3px 0 var(--color-bg-secondary);
+    }
+
+    .game-info {
+        padding: 12px 8px 10px 8px;
+    }
+
+    .game-info h3 {
+        font-size: 0.55em;
+        min-height: 2em;
+        max-height: 2em;
+        margin-bottom: 6px;
+    }
+
+    .game-info p {
+        font-size: 5px;
+        margin-bottom: 6px;
+    }
+
+    .popular-badge {
+        font-size: 4px;
+        padding: 2px 4px;
+        border-radius: 6px;
+        top: 6px;
+        right: 6px;
+        border-width: 1px;
+    }
+
+    .downloaded-badge {
+        font-size: 4px;
+        padding: 2px 4px;
+        border-radius: 6px;
+        top: 6px;
+        left: 6px;
+        border-width: 1px;
+    }
+
+    .download-btn {
+        padding: 8px 12px;
+        font-size: 9px;
+        border-radius: 4px;
+        border: 2px solid #ffffff;
+    }
+
+    .download-spinner {
+        width: 8px;
+        height: 8px;
+        border-width: 1px;
+    }
+
+    .game img {
+        width: 100%;
+        aspect-ratio: 1 / 1 !important;
+        height: auto;
+        max-width: 100%;
+        max-height: none;
+        object-fit: cover;
+        image-rendering: pixelated;
+        background: #181824;
+        border-bottom: 2px solid var(--color-accent);
+        display: block;
+    }
+
+    .game.list-item .game-image-container {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        min-height: 60px;
+    }
+
+    #loading-overlay {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+        height: 100vh;
+        min-height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+    }
+
+    .pagination-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
 }
 
-::-webkit-scrollbar-track {
-    background: var(--color-bg);
+/* Pagination */
+.pagination-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 32px 0 0 0;
+    gap: 8px;
 }
 
-::-webkit-scrollbar-thumb {
+.pagination-btn {
     background: var(--color-card);
-    border-radius: 4px;
+    color: var(--color-text);
+    border: 2px solid var(--color-accent);
+    border-radius: 0;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-family: 'Press Start 2P', monospace;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+    box-shadow: 0 2px 0 var(--color-accent2);
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: var(--color-card-hover);
+.pagination-btn.active, .pagination-btn:hover {
+    background: var(--color-accent);
+    color: var(--color-btn-text);
+    border: 2px solid var(--color-accent2);
+}
+
+.pagination-btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Toggle View Button */
+.toggle-view-btn {
+    margin-left: 18px;
+    padding: 10px 14px;
+    border-radius: 0;
+    border: 3px solid var(--color-accent);
+    background: var(--color-btn-text);
+    color: var(--color-accent);
+    font-size: 13px;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--color-accent);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.toggle-view-btn svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.toggle-view-btn.active, .toggle-view-btn:hover {
+    background: var(--color-accent);
+    color: var(--color-btn-text);
+    box-shadow: 0 4px 0 var(--color-accent2);
+}
+
+@media (max-width: 480px) {
+    .toggle-view-btn {
+        margin-left: 10px;
+        padding: 8px 10px;
+        box-shadow: 0 2px 0 var(--color-accent);
+        display: none !important;
+    }
+}
+
+/* List View */
+.list-view {
+    display: flex !important;
+    flex-direction: column;
+    gap: 18px !important;
+}
+
+.game.list-item {
+    display: flex;
+    align-items: center;
+    background: var(--color-E26EE5);
+    border: 4px solid var(--color-accent2);
+    border-radius: 0;
+    box-shadow: 0 0 10px var(--color-accent2), 0 6px 0 var(--color-bg-secondary);
+    padding: 0;
+    gap: 0;
+    min-height: 120px;
+}
+
+.game.list-item .game-image-container {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    min-height: 90px;
+    position: relative;
+    border-right: 2px solid var(--color-accent);
+    border-radius: 0;
+}
+
+.game.list-item img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    image-rendering: pixelated;
+    background: #0a0a0a;
+    border-bottom: none;
+    border-radius: 0;
+    display: block;
+}
+
+.game.list-item .game-info {
+    flex: 1;
+    text-align: left;
+    padding: 10px 18px;
+}
+
+.game.list-item .game-info h3 {
+    font-size: 0.85em;
+    margin: 0 0 6px 0;
+    min-height: unset;
+    max-height: unset;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game.list-item .download-btn {
+    margin-left: 18px;
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .game.list-item img {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        min-height: 60px;
+    }
+}
+
+.loading-bbl {
+    text-align: center;
+    margin-top: 32px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.3em;
+    color: var(--color-accent);
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 var(--color-accent2);
+    user-select: none;
+}
+
+/* Optimized grid pattern - only on desktop */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(0deg, transparent 24%, rgba(58, 224, 233, 0.02) 25%, rgba(58, 224, 233, 0.02) 26%, transparent 27%, transparent 74%, rgba(58, 224, 233, 0.02) 75%, rgba(58, 224, 233, 0.02) 76%, transparent 77%, transparent);
+        background-size: 100px 100px;
+        z-index: -1;
+    }
+}
+
+/* Simplified scanline - desktop only and reduced opacity */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.05) 3px, rgba(0, 0, 0, 0.05) 4px);
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.15;
+    }
+}
+
+/* CSS cho background gradient trong chế độ Light */
+body.light-mode {
+    background-image: linear-gradient(0deg, #f6f2ff 0%, #eee2ff 100%);
+}
+
+/* Thêm grid pattern khác cho Light mode */
+body.light-mode::before {
+    background-image: linear-gradient(0deg, transparent 24%, rgba(82, 0, 255, 0.03) 25%, rgba(82, 0, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(82, 0, 255, 0.03) 75%, rgba(82, 0, 255, 0.03) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(82, 0, 255, 0.03) 25%, rgba(82, 0, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(82, 0, 255, 0.03) 75%, rgba(82, 0, 255, 0.03) 76%, transparent 77%, transparent);
+}
+
+/* Giảm độ tối của scanline trong Light mode */
+body.light-mode::after {
+    opacity: 0.15;
+}
+
+/* Hiệu ứng glow cho cards trong Light mode */
+body.light-mode .game {
+    background: #280064;
+    border: 4px solid #ff006f;
+    box-shadow: 0 0 10px rgba(255, 0, 111, 0.3), 0 6px 0 #00a0c0;
+}
+
+body.light-mode .game:hover {
+    background: #3b0a8c;
+    border: 4px solid #ff006f;
+    box-shadow: 0 0 15px rgba(255, 0, 111, 0.5), 0 12px 0 #00a0c0;
+}
+
+/* Tăng độ tương phản cho text trong card */
+body.light-mode .game-info h3 {
+    color: #ffffff;
+    text-shadow: 1px 1px 0 #000000;
+    font-weight: bold;
+}
+
+body.light-mode .game-info p {
+    color: #ff70e5;
+}
+
+/* Thêm viền ngăn cách cho các card */
+body.light-mode .game {
+    position: relative;
+}
+
+body.light-mode .game:after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: -1px;
+    right: -1px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff006f, #00a0c0);
+    z-index: 1;
+}
+
+/* Điều chỉnh màu search và filter trong Light mode */
+body.light-mode .search-bar input {
+    background: #ffffff;
+    border-color: #ff006f;
+    color: #280064;
+    box-shadow: 0 0 8px rgba(255, 0, 111, 0.3), 0 4px 0 #ff006f;
+}
+
+body.light-mode .search-bar input::placeholder {
+    color: #8f45c7;
+}
+
+body.light-mode .filter-inline select {
+    background-color: rgba(255, 255, 255, 0.8);
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23ff006f" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    color: #280064;
+    border-color: #ff006f;
+    box-shadow: 0 0 8px rgba(255, 0, 111, 0.3), 0 4px 0 #ff006f;
+}
+
+body.light-mode .filter-inline label {
+    color: #ff006f;
+    text-shadow: 0 0 3px rgba(255, 0, 111, 0.3);
+    font-weight: bold;
+}
+
+/* Hiệu ứng khác cho nút trong Light mode */
+body.light-mode .download-btn {
+    background: #ff006f;
+    box-shadow: 0 0 8px rgba(255, 0, 111, 0.5), 0 2px 0 #00a0c0;
+    border-color: #ff006f;
+    animation: neon-pulse-light 1.5s infinite alternate;
+}
+
+@keyframes neon-pulse-light {
+    0% {
+        box-shadow: 0 0 8px rgba(255, 0, 111, 0.5), 0 2px 0 #00a0c0;
+        background: #ff006f;
+        border-color: #ff006f;
+    }
+    100% {
+        box-shadow: 0 0 20px rgba(255, 0, 111, 0.7), 0 0 30px rgba(255, 0, 111, 0.4), 0 2px 0 #00a0c0;
+        background: #ff4b9b;
+        border-color: #ffffff;
+    }
+}
+
+body.light-mode .sticky-search {
+    background: rgba(233, 220, 255, 0.8);
+    background-image: linear-gradient(90deg, rgba(233, 220, 255, 0.9) 0%, rgba(216, 193, 255, 0.9) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 10px rgba(40, 0, 100, 0.1);
+    border-bottom: 4px solid #ff006f;
+}
+
+/* Thêm style cho theme-toggle-btn trong Light mode */
+body.light-mode .theme-toggle-btn {
+    background: #ffffff;
+    color: #ff006f;
+    border: 2px solid #ff006f;
+    box-shadow: 0 0 8px rgba(255, 0, 111, 0.3), 0 2px 0 #00a0c0;
+}
+
+body.light-mode .theme-toggle-btn:hover {
+    background: #ff006f;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 0, 111, 0.5), 0 2px 0 #00a0c0;
+}
+
+/* Style cho hot-category-btn trong Light mode */
+body.light-mode .hot-category-btn {
+    background: #ffffff;
+    color: #280064;
+    border: 2px solid #280064;
+    box-shadow: 0 0 5px rgba(40, 0, 100, 0.3), 0 2px 0 #280064;
+}
+
+body.light-mode .hot-category-btn.active,
+body.light-mode .hot-category-btn:hover {
+    background: #280064;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(40, 0, 100, 0.5), 0 2px 0 #00a0c0;
+    border-color: #ff006f;
+}
+
+/* Style cho pagination-btn trong Light mode */
+body.light-mode .pagination-btn {
+    background: #ffffff;
+    color: #280064;
+    border: 2px solid #280064;
+    box-shadow: 0 0 5px rgba(40, 0, 100, 0.3), 0 2px 0 #280064;
+}
+
+body.light-mode .pagination-btn.active,
+body.light-mode .pagination-btn:hover {
+    background: #280064;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(40, 0, 100, 0.5), 0 2px 0 #00a0c0;
+    border-color: #ff006f;
+}
+
+/* Style cho toggle-view-btn trong Light mode */
+body.light-mode .toggle-view-btn {
+    background: #ffffff;
+    color: #280064;
+    border: 3px solid #280064;
+    box-shadow: 0 0 8px rgba(40, 0, 100, 0.3), 0 4px 0 #280064;
+}
+
+body.light-mode .toggle-view-btn.active,
+body.light-mode .toggle-view-btn:hover {
+    background: #280064;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(40, 0, 100, 0.5), 0 4px 0 #00a0c0;
+    border-color: #ff006f;
+}
+
+body.light-mode .theme-toggle-btn {
+    background: #ffffff;
+    color: #280064;
+    border: 2px solid #280064;
+    box-shadow: 0 0 8px rgba(40, 0, 100, 0.3), 0 2px 0 #280064;
+}
+
+body.light-mode .theme-toggle-btn:hover {
+    background: #280064;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(40, 0, 100, 0.5), 0 2px 0 #00a0c0;
+}
+
+/* Điều chỉnh màu cho filter */
+body.light-mode .filter-inline label {
+    color: #280064;
+    text-shadow: none;
+    font-weight: bold;
+}
+
+body.light-mode .filter-inline select {
+    background-color: #ffffff;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23280064" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    color: #280064;
+    border-color: #280064;
+    box-shadow: 0 0 8px rgba(40, 0, 100, 0.3), 0 4px 0 #280064;
+}
+
+body.light-mode .filter-inline select:focus {
+    border-color: #ff006f;
+    box-shadow: 0 0 12px rgba(255, 0, 111, 0.5), 0 4px 0 #ff006f;
+}
+
+/* Điều chỉnh màu list-item trong Light mode */
+body.light-mode .game.list-item {
+    background: #280064;
+}
+
+body.light-mode .game.list-item:hover {
+    background: #3b0a8c;
+}
+
+/* Cải thiện transition giữa chế độ Light và Dark */
+*, *:before, *:after {
+    transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease, background-image 0.5s ease;
+}
+
+/* Ẩn grid pattern trong Light mode để tăng độ tương phản */
+body.light-mode::before {
+    opacity: 0.3;
+}
+
+/* Giảm đậm scanline */
+body.light-mode::after {
+    opacity: 0.08;
+}
+
+body.light-mode .theme-toggle-btn {
+    background: #ffffff;
+    color: #280064;
+    border: 2px solid #280064;
+    box-shadow: 0 0 8px rgba(40, 0, 100, 0.3), 0 2px 0 #280064;
+}
+
+body.light-mode .theme-toggle-btn:hover {
+    background: #280064;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(40, 0, 100, 0.5), 0 2px 0 #00a0c0;
+    border-color: #ff006f;
+}
+
+/* Điều chỉnh thêm style cho image trong thẻ game */
+body.light-mode .game img {
+    border-bottom-color: #ff006f;
+}
+
+/* Hiệu ứng đặc biệt cho nút download trong các thẻ game */
+body.light-mode .game:hover .download-btn {
+    background: #ff006f;
+    box-shadow: 0 0 15px rgba(255, 0, 111, 0.7), 0 2px 0 #00a0c0;
+}
+
+/* List view styling - consistent with grid view */
+.game.list-item {
+    background: #1e1e1e;
+}
+
+.game.list-item:hover {
+    background: #2a2a2a;
+}
+
+/* Hiệu ứng cho sidebar và các nút khác */
+.theme-toggle-btn {
+    background: var(--color-bg-secondary);
+    color: var(--color-accent2);
+    border: 2px solid var(--color-accent2);
+    box-shadow: 0 2px 0 var(--color-accent);
+}
+
+.theme-toggle-btn:hover {
+    background: var(--color-accent2);
+    color: var(--color-btn-text);
+    box-shadow: 0 2px 0 var(--color-accent);
+}
+
+.hot-category-btn {
+    background: var(--color-bg-secondary);
+    color: var(--color-accent2);
+    border: 2px solid var(--color-accent2);
+    box-shadow: 0 2px 0 var(--color-accent);
+}
+
+.hot-category-btn.active, .hot-category-btn:hover {
+    background: var(--color-accent2);
+    color: var(--color-btn-text);
+    box-shadow: 0 2px 0 var(--color-accent);
+}
+
+.pagination-btn {
+    background: var(--color-bg-secondary);
+    color: var(--color-accent2);
+    border: 2px solid var(--color-accent2);
+    box-shadow: 0 2px 0 var(--color-accent);
+}
+
+.pagination-btn.active, .pagination-btn:hover {
+    background: var(--color-accent2);
+    color: var(--color-btn-text);
+    box-shadow: 0 2px 0 var(--color-accent);
 }

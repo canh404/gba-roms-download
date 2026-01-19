@@ -1,7 +1,5 @@
 # GBA ROM Downloads - GitHub Pages Template
 
-Template để tạo trang tải ROM games giống như `ngocbichday.github.io/gbaweb-gamebackup/`
-
 ## Cấu trúc thư mục
 
 ```
